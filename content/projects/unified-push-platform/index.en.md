@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-千万级消息推送平台，支持多通道统一推送。
-
-Unified push platform designed for 10M+ scale messaging.
+A distributed message push platform written in Go, built to handle 10M+ messages across multiple delivery channels.

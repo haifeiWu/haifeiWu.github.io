@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-Netty 实现的轻量级 RPC 框架，从零手写。
-
-A lightweight RPC framework implemented from scratch with Netty.
+A lightweight Java RPC framework written from scratch on top of Netty.

@@ -2,4 +2,4 @@
 title: "haifeiWu"
 ---
 
-Backend developer in Beijing. Passionate about distributed systems, middleware and AI engineering.
+Backend engineer based in Beijing, working on distributed systems, middleware, and AI engineering.

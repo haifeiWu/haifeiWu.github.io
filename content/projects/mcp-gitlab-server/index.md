@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-生产级 GitLab MCP Server，内置 86 个工具，让 AI 智能体（Claude、Cursor、Zed）全面操控 GitLab。
-
-Production-grade GitLab MCP server with 86 tools — full GitLab control from any AI agent.
+用 TypeScript 写的 GitLab MCP Server，按生产环境标准封装了 86 个常用工具，方便在 Claude、Cursor、Zed 里直接操作 GitLab。

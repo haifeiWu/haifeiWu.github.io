@@ -11,14 +11,14 @@ showPagination: false
 
 > **from coder to master……**
 
-Backend developer based in Beijing, passionate about **distributed systems, middleware and AI engineering**. Currently diving deep into **Go & Rust**.
+I'm a backend engineer based in Beijing. Most of my work revolves around **distributed systems, middleware, and AI engineering**, and lately I've been spending a lot of time with **Go & Rust**.
 
 ### What I do
 
-- 🛠️ Building distributed middleware: config centers, RPC frameworks, message push platforms
-- 🧠 Learning & sharing: Go, Rust, Netty, Kafka, Redis, system design
-- 🤖 Exploring AI engineering: MCP servers, AI gateways, sentiment monitoring tools
-- ✍️ Writing on [Juejin](https://juejin.cn/user/1574156379896103/posts) (64+ articles) about my practice and learning
+- 🛠️ Writing distributed middleware from the ground up, including a config center, an RPC framework, and a message push platform
+- 🧠 Studying and writing about Go, Rust, Netty, Kafka, Redis, and system design
+- 🤖 Experimenting with AI engineering tooling, including MCP servers, AI gateways, and sentiment monitoring tools
+- ✍️ Published 64+ technical posts on [Juejin](https://juejin.cn/user/1574156379896103/posts), mostly notes from real-world projects and daily learning
 
 ### Languages & Tools
 

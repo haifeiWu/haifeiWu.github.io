@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-基于 Netty 实现的轻量级分布式应用配置中心。
-
-A lightweight distributed application configuration center built on Netty.
+用 Java 和 Netty 写的轻量级分布式应用配置中心。

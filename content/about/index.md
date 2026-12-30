@@ -11,14 +11,14 @@ showPagination: false
 
 > **from coder to master……**
 
-北京后端开发者，专注于 **分布式系统、中间件与 AI 工程**，正在深入学习 **Go 与 Rust**。
+常驻北京做后端开发，平时主要跟 **分布式系统、中间件与 AI 工程** 打交道，业余时间在写 **Go 与 Rust**。
 
 ### 我在做什么
 
-- 🛠️ 构建分布式中间件：配置中心、RPC 框架、消息推送平台
-- 🧠 学习与分享：Go、Rust、Netty、Kafka、Redis、系统设计
-- 🤖 探索 AI 工程：MCP Server、AI 网关、舆情监控工具
-- ✍️ 在[掘金](https://juejin.cn/user/1574156379896103/posts)持续写作（60+ 篇），记录实践与思考
+- 🛠️ 动手写分布式中间件，先后做过配置中心、RPC 框架和消息推送平台
+- 🧠 长期跟进 Go、Rust、Netty、Kafka、Redis 和系统设计，学明白一点就整理出来分享
+- 🤖 折腾 AI 工程方向的工具链，写过 MCP Server、AI 网关和舆情监控工具
+- ✍️ 在[掘金](https://juejin.cn/user/1574156379896103/posts)写了 60+ 篇技术文章，主要记平时做项目的实践和复盘
 
 ### 技术栈
 

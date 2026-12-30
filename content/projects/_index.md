@@ -7,7 +7,7 @@ showWordCount: false
 cardView: true
 ---
 
-我做的东西分两类。放在 GitHub 上的开源项目算一类，给自己用的小工具算另一类，这块做成了两个微信小程序。
+平时写的东西大致分两块，一块是放在 GitHub 上的后端与 AI 开源项目，另一块是为了解决自己日常需求顺手写的两个微信小程序。
 
 ## 微信小程序
 
@@ -17,15 +17,15 @@ cardView: true
 <div class="work-card">
 <img src="/projects/car.jpg" alt="电车车主小助手 小程序码" width="240" height="240" loading="lazy" />
 <h3>电车车主小助手</h3>
-<p>新能源车主找桩、比价与充电记录的小工具。</p>
+<p>新能源车主日常用的小工具，支持找桩、比价和记充电记录。</p>
 </div>
 <div class="work-card">
 <img src="/projects/baby.jpg" alt="我的宝贝-宝贝生活记录 小程序码" width="240" height="240" loading="lazy" />
 <h3>我的宝贝-宝贝生活记录</h3>
-<p>记录宝宝喂养、睡眠与成长点滴的育儿小工具。</p>
+<p>平时带娃用的小工具，随手记下宝宝的喂奶、睡眠和日常成长。</p>
 </div>
 </div>
 
 ## 开源项目
 
-下面这些都在 GitHub 上开源，欢迎提 issue 和 star。
+下面这些仓库源码都在 GitHub 上，有问题欢迎直接提 issue，觉得有用也可以点个 star。

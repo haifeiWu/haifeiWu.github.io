@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-AI 网关，统一接入与管理多个 AI 服务。
-
-AI Gateway for unified access and management of AI services.
+用 Go 写的 AI 网关，把多个上游 AI 服务的调用入口和日常管理收拢到一处。

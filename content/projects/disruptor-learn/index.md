@@ -9,6 +9,4 @@ showWordCount: false
 showPagination: false
 ---
 
-Disruptor 无锁队列学习笔记与实践。
-
-Disruptor lock-free queue learning notes and practice.
+学习 Java Disruptor 无锁队列时留下的练习代码与阅读笔记。
