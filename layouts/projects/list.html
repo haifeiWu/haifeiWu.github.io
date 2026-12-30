@@ -1,0 +1,66 @@
+{{ define "main" }}
+    {{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+    {{- $projects := .RegularPages -}}
+
+    <header class="archive-header-card">
+        <div class="archive-header-top">
+            <div>
+                <span class="archive-eyebrow">PORTFOLIO &amp; OPEN SOURCE</span>
+                <h1 class="section-term">{{ .Title }}</h1>
+                {{- with .Description -}}
+                    <p class="section-description">{{ . }}</p>
+                {{- end -}}
+            </div>
+            <div class="archive-count-badge">
+                <strong>{{ len $projects }}</strong>
+                <span>{{ if $zh }}个开源项目{{ else }}Repos{{ end }}</span>
+            </div>
+        </div>
+    </header>
+
+    {{- if .Content -}}
+    <section class="projects-intro-card article-content">
+        {{ .Content }}
+    </section>
+    {{- end -}}
+
+    {{- if $projects -}}
+    <section class="projects-grid">
+        {{- range $projects -}}
+            {{- $href := .Params.externalUrl | default .RelPermalink -}}
+            {{- $isExt := ne (.Params.externalUrl | default "") "" -}}
+            <a class="project-card" href="{{ $href }}" {{ if $isExt }}target="_blank" rel="noopener noreferrer"{{ end }}>
+                <div class="project-card-head">
+                    <span class="project-card-icon">{{ partial "helper/icon" "brand-github" }}</span>
+                    <h3 class="project-card-title">{{ .Title }}</h3>
+                    {{- if $isExt -}}
+                        <span class="project-card-ext" aria-hidden="true">{{ partial "helper/icon" "external-link" }}</span>
+                    {{- end -}}
+                </div>
+                {{- $desc := .Description -}}
+                {{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+                <p class="project-card-desc">
+                    {{- if and $summary (gt (len $summary) (len $desc)) -}}
+                        {{ $summary | truncate 120 }}
+                    {{- else -}}
+                        {{ $desc }}
+                    {{- end -}}
+                </p>
+                {{- with .Params.tags -}}
+                <div class="project-card-tags">
+                    {{- range first 5 . -}}
+                        <span class="tag-chip">{{ . }}</span>
+                    {{- end -}}
+                </div>
+                {{- end -}}
+            </a>
+        {{- end -}}
+    </section>
+    {{- end -}}
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

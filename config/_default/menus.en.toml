@@ -1,46 +1,79 @@
-# -- Main Menu --
+# -- Main Menu (en) --
 
 [[main]]
-  name = "About"
-  pageRef = "about"
+  identifier = "home"
+  name = "Home"
+  url = "/en/"
   weight = 10
+  [main.params]
+    icon = "home"
 
 [[main]]
+  identifier = "projects"
   name = "Projects"
   pageRef = "projects"
   weight = 20
+  [main.params]
+    icon = "folder"
 
 [[main]]
+  identifier = "posts"
   name = "Blog"
   url = "/posts/"
   weight = 30
+  [main.params]
+    icon = "book"
 
 [[main]]
+  identifier = "tags"
   name = "Tags"
   url = "/tags/"
   weight = 40
+  [main.params]
+    icon = "tag"
 
 [[main]]
+  identifier = "about"
+  name = "About"
+  pageRef = "about"
+  weight = 50
+  [main.params]
+    icon = "user"
+
+# -- Social Menu --
+
+[[social]]
   identifier = "github"
-  pre = "github"
+  name = "GitHub"
   url = "https://github.com/haifeiWu"
-  weight = 200
-
-[[main]]
-  identifier = "juejin"
-  pre = "link"
-  url = "https://juejin.cn/user/1574156379896103/posts"
-  weight = 300
-
-[[main]]
-  identifier = "email"
-  pre = "mail"
-  url = "mailto:whfstudio@163.com"
-  weight = 400
-
-# -- Footer Menu --
-
-[[footer]]
-  name = "Tags"
-  url = "/tags/"
   weight = 10
+  [social.params]
+    icon = "brand-github"
+    newTab = true
+
+[[social]]
+  identifier = "juejin"
+  name = "Juejin"
+  url = "https://juejin.cn/user/1574156379896103/posts"
+  weight = 20
+  [social.params]
+    icon = "link"
+    newTab = true
+
+[[social]]
+  identifier = "email"
+  name = "Email"
+  url = "mailto:whfstudio@163.com"
+  weight = 30
+  [social.params]
+    icon = "mail"
+    newTab = false
+
+[[social]]
+  identifier = "rss"
+  name = "RSS"
+  url = "/index.xml"
+  weight = 40
+  [social.params]
+    icon = "rss"
+    newTab = true

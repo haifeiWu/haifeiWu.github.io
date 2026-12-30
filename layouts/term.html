@@ -1,0 +1,36 @@
+{{ define "main" }}
+    {{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+    {{- $pages := partial "helper/pages.html" . -}}
+    {{- $paginator := .Paginate $pages -}}
+
+    <header class="archive-header-card">
+        <div class="archive-header-top">
+            <div>
+                <span class="archive-eyebrow">{{ .Data.Singular | upper }}</span>
+                <h1 class="section-term"># {{ .Title }}</h1>
+                {{- with .Description -}}
+                    <p class="section-description">{{ . }}</p>
+                {{- end -}}
+            </div>
+            <div class="archive-count-badge">
+                <strong>{{ len $pages }}</strong>
+                <span>{{ if $zh }}篇文章{{ else }}Posts{{ end }}</span>
+            </div>
+        </div>
+    </header>
+
+    {{- if $paginator.Pages -}}
+    <section class="article-list">
+        {{- range $paginator.Pages -}}
+            {{ partial "article-list/default" . }}
+        {{- end -}}
+    </section>
+    {{- partial "pagination.html" . -}}
+    {{- end -}}
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

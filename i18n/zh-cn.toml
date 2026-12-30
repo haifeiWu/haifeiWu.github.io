@@ -1,0 +1,54 @@
+toggleMenu = "切换菜单"
+darkMode   = "深色模式"
+
+[list]
+    page       = "{{ .Count }} 篇文章"
+    section    = "栏目"
+    subsection = "子栏目"
+
+[article]
+    back            = "返回"
+    tableOfContents = "文章目录"
+    relatedContent  = "相关推荐"
+    lastUpdatedOn   = "更新于"
+    readingTime     = "{{ .Count }} 分钟阅读"
+
+    [article.alert]
+        note      = "备注"
+        tip       = "提示"
+        important = "重要"
+        warning   = "警告"
+        caution   = "注意"
+
+    [article.codeblock]
+        copy   = "复制"
+        copied = "已复制"
+
+[notFound]
+    title    = "404"
+    subtitle = "页面不存在或已迁移"
+
+[widget]
+    [widget.archives]
+        title = "归档"
+        more  = "更多"
+
+    [widget.tagCloud]
+        title = "热门标签"
+
+    [widget.categoriesCloud]
+        title = "文章分类"
+
+[search]
+    title       = "搜索"
+    placeholder = "输入关键词..."
+    resultTitle = "共 #PAGES_COUNT 篇结果（用时 #TIME_SECONDS 秒）"
+
+[footer]
+    builtWith  = "使用 {{ .Generator }} 构建"
+    designedBy = "主题 {{ .Theme }} 由 {{ .DesignedBy }} 设计"
+
+[pagination]
+    jumpToPage = "跳转到页码"
+    jump       = "跳转"
+    pressEnter = "按 Enter 键跳转"

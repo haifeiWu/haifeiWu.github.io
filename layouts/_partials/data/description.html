@@ -1,0 +1,12 @@
+{{- $description := .Site.Params.description | default .Site.Params.sidebar.subtitle -}}
+{{- if .Description -}}
+  {{- $description = .Description -}}
+{{- else if and .IsPage .Summary -}}
+  {{- $description = .Summary -}}
+{{- else if not .IsPage -}}
+  {{- if .Title -}}
+    {{- $description = printf "%s — %s" .Title $description -}}
+  {{- end -}}
+{{- end -}}
+{{- $clean := replaceRE `\s+` " " ($description | plainify | htmlUnescape) | strings.TrimSpace | truncate 160 -}}
+{{- return $clean -}}

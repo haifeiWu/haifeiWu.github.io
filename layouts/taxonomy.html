@@ -1,0 +1,41 @@
+{{ define "main" }}
+    {{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+    {{- $terms := .Data.Terms.ByCount -}}
+
+    <header class="archive-header-card">
+        <div class="archive-header-top">
+            <div>
+                <span class="archive-eyebrow">{{ .Data.Plural | upper }}</span>
+                <h1 class="section-term">{{ .Title }}</h1>
+                {{- with .Description -}}
+                    <p class="section-description">{{ . }}</p>
+                {{- end -}}
+            </div>
+            <div class="archive-count-badge">
+                <strong>{{ len $terms }}</strong>
+                <span>{{ if $zh }}个主题{{ else }}Topics{{ end }}</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="taxonomy-cloud-card">
+        {{- if $terms -}}
+        <div class="taxonomy-cloud-grid">
+            {{- range $terms -}}
+            <a class="taxonomy-pill" href="{{ .Page.RelPermalink }}">
+                <span class="taxonomy-pill-name"># {{ .Page.Title }}</span>
+                <span class="taxonomy-pill-count">{{ .Count }}</span>
+            </a>
+            {{- end -}}
+        </div>
+        {{- else -}}
+        <p class="taxonomy-empty">{{ if $zh }}暂无内容{{ else }}No items yet.{{ end }}</p>
+        {{- end -}}
+    </section>
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

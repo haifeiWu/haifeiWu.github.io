@@ -1,0 +1,97 @@
+{{ define "main" }}
+    {{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+    {{- $paginator := partial "helper/paginator.html" . -}}
+    {{- $zhSite := index hugo.Sites 0 -}}
+    {{- $postCount := len (where $zhSite.RegularPages "Section" "posts") -}}
+    {{- $projCount := len (where .Site.RegularPages "Section" "projects") -}}
+
+    {{- if or (not $zh) (eq $paginator.PageNumber 1) -}}
+    <section class="home-hero-card">
+        <div class="home-hero-top">
+            <span class="home-hero-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                {{ if $zh }}AI Infra &amp; 后端工程师 · 北京{{ else }}AI Infra &amp; Backend Engineer · Beijing{{ end }}
+            </span>
+            <h1 class="home-hero-title">
+                {{ if $zh }}你好，我是 haifeiWu{{ else }}Hi, I'm haifeiWu{{ end }}
+            </h1>
+        </div>
+
+        {{- if .Content -}}
+        <div class="home-hero-body article-content">
+            {{ .Content }}
+        </div>
+        {{- end -}}
+
+        <div class="home-hero-stats">
+            <a class="stat-pill" href="/posts/">
+                <strong>{{ $postCount }}</strong>
+                <span>{{ if $zh }}篇原创文章{{ else }}Chinese Posts{{ end }}</span>
+            </a>
+            <a class="stat-pill" href="{{ if $zh }}/projects/{{ else }}/en/projects/{{ end }}">
+                <strong>{{ $projCount }}</strong>
+                <span>{{ if $zh }}个开源项目{{ else }}Open Source{{ end }}</span>
+            </a>
+            <a class="stat-pill" href="{{ if $zh }}/projects/{{ else }}/en/projects/{{ end }}">
+                <strong>2</strong>
+                <span>{{ if $zh }}个微信小程序{{ else }}Mini Programs{{ end }}</span>
+            </a>
+        </div>
+    </section>
+    {{- end -}}
+
+    {{- if $zh -}}
+        <div class="home-section-head">
+            <h2 class="section-title">
+                {{- if eq $paginator.PageNumber 1 -}}最新文章{{- else -}}文章列表 · 第 {{ $paginator.PageNumber }} 页{{- end -}}
+            </h2>
+            <a class="section-more-link" href="/posts/">查看全部 {{ $postCount }} 篇 →</a>
+        </div>
+
+        <section class="article-list">
+            {{- range $paginator.Pages -}}
+                {{ partial "article-list/default" . }}
+            {{- end -}}
+        </section>
+
+        {{- partial "pagination.html" . -}}
+    {{- else -}}
+        {{- $projects := where .Site.RegularPages "Section" "projects" -}}
+        {{- if $projects -}}
+        <div class="home-section-head">
+            <h2 class="section-title">Open Source Projects</h2>
+            <a class="section-more-link" href="/en/projects/">All projects &amp; mini programs →</a>
+        </div>
+
+        <section class="projects-grid">
+            {{- range $projects -}}
+                {{- $href := .Params.externalUrl | default .RelPermalink -}}
+                {{- $isExt := ne (.Params.externalUrl | default "") "" -}}
+                <a class="project-card" href="{{ $href }}" {{ if $isExt }}target="_blank" rel="noopener noreferrer"{{ end }}>
+                    <div class="project-card-head">
+                        <span class="project-card-icon">{{ partial "helper/icon" "brand-github" }}</span>
+                        <h3 class="project-card-title">{{ .Title }}</h3>
+                        {{- if $isExt -}}
+                            <span class="project-card-ext" aria-hidden="true">{{ partial "helper/icon" "external-link" }}</span>
+                        {{- end -}}
+                    </div>
+                    <p class="project-card-desc">{{ .Description | default (.Summary | plainify | truncate 110) }}</p>
+                    {{- with .Params.tags -}}
+                    <div class="project-card-tags">
+                        {{- range first 4 . -}}
+                            <span class="tag-chip">{{ . }}</span>
+                        {{- end -}}
+                    </div>
+                    {{- end -}}
+                </a>
+            {{- end -}}
+        </section>
+        {{- end -}}
+    {{- end -}}
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

@@ -1,0 +1,43 @@
+{{ define "main" }}
+    {{- $pages := partial "helper/pages.html" . -}}
+    {{- $paginator := .Paginate $pages -}}
+    {{- $categories := .Site.Taxonomies.categories -}}
+
+    <header class="archive-header-card">
+        <div class="archive-header-top">
+            <div>
+                <span class="archive-eyebrow">BLOG ARCHIVE</span>
+                <h1 class="section-term">{{ .Title }}</h1>
+                {{- with .Description -}}
+                    <p class="section-description">{{ . }}</p>
+                {{- end -}}
+            </div>
+            <div class="archive-count-badge">
+                <strong>{{ len $pages }}</strong>
+                <span>篇文章</span>
+            </div>
+        </div>
+
+        {{- with $categories -}}
+        <nav class="category-filter-bar" aria-label="文章分类">
+            <a class="filter-chip is-active" href="/posts/">全部 ({{ len $pages }})</a>
+            {{- range .ByCount -}}
+                <a class="filter-chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a>
+            {{- end -}}
+        </nav>
+        {{- end -}}
+    </header>
+
+    <section class="article-list">
+        {{- range $paginator.Pages -}}
+            {{ partial "article-list/default" . }}
+        {{- end -}}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

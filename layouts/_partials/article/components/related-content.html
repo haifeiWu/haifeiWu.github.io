@@ -1,0 +1,26 @@
+{{- $related := (.Site.RegularPages.Related .) | first 4 -}}
+{{- with $related -}}
+<aside class="related-content-block">
+    <h2 class="section-title">{{ T "article.relatedContent" }}</h2>
+    <div class="related-grid">
+        {{- range . -}}
+            <a class="related-card" href="{{ .RelPermalink }}">
+                <div class="related-card-top">
+                    {{- with .GetTerms "categories" -}}
+                        {{- range first 1 . -}}
+                            <span class="related-cat">{{ .LinkTitle }}</span>
+                        {{- end -}}
+                    {{- end -}}
+                    {{- if not .Date.IsZero -}}
+                        <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006-01-02" }}</time>
+                    {{- end -}}
+                </div>
+                <h3 class="related-card-title">{{ .Title }}</h3>
+                {{- with (.Description | default .Summary) -}}
+                    <p class="related-card-desc">{{ . | plainify | htmlUnescape | truncate 68 }}</p>
+                {{- end -}}
+            </a>
+        {{- end -}}
+    </div>
+</aside>
+{{- end -}}

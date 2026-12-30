@@ -1,0 +1,29 @@
+{{/* 站点级 Head 扩展点（seo-perf 可直接在此追加 JSON-LD / OG / Meta 等） */}}
+
+{{/* 掘金图床 Referer 防盗链绕过，保证文章内图片稳定加载 */}}
+<meta name="referrer" content="no-referrer">
+
+{{/* 搜索引擎站长验证 */}}
+{{ with site.Params.verification.google }}
+  <meta name="google-site-verification" content="{{ . }}">
+{{ end }}
+{{ with site.Params.verification.baidu }}
+  <meta name="baidu-site-verification" content="{{ . }}">
+{{ end }}
+{{ with site.Params.verification.bing }}
+  <meta name="msvalidate.01" content="{{ . }}">
+{{ end }}
+
+{{/* 多语言页面 hreflang（仅在存在翻译页时输出，x-default 始终指向中文默认版） */}}
+{{ if .IsTranslated }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ range .Translations }}
+    <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{- $zhPage := where .AllTranslations "Language.Lang" "zh-cn" -}}
+  {{- if $zhPage -}}
+    <link rel="alternate" hreflang="x-default" href="{{ (index $zhPage 0).Permalink }}">
+  {{- else -}}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{- end -}}
+{{ end }}

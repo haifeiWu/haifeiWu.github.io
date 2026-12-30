@@ -1,0 +1,20 @@
+{{- /* 轻量站内搜索索引：仅索引常规内容页，content 截断 300 字，含标签与分类便于即时检索 */ -}}
+{{- $index := slice -}}
+{{- range where .Site.RegularPages "Params.excludeFromSearch" "ne" true -}}
+  {{- $summary := (.Description | default .Summary) | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $content := .Plain | plainify | htmlUnescape | truncate 300 -}}
+  {{- $item := dict
+    "title" (.Title | emojify)
+    "section" .Section
+    "summary" $summary
+    "content" $content
+    "tags" (.Params.tags | default slice)
+    "categories" (.Params.categories | default slice)
+    "permalink" .RelPermalink
+  -}}
+  {{- if not .Date.IsZero -}}
+    {{- $item = merge $item (dict "date" (.Date.Format "2006-01-02")) -}}
+  {{- end -}}
+  {{- $index = $index | append $item -}}
+{{- end -}}
+{{- $index | jsonify -}}

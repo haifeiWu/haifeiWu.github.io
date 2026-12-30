@@ -1,0 +1,11 @@
+{{- $ThemeVersion := "4.0.4" -}}
+<footer class="site-footer">
+    <section class="copyright">
+        &copy; {{ .Site.Params.footer.since | default 2016 }} – {{ now.Format "2006" }} {{ .Site.Copyright | default .Site.Title }}
+    </section>
+    <section class="powerby">
+        {{- $Generator := `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>` -}}
+        {{- $Theme := printf `<a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="%s">Stack</a>` $ThemeVersion -}}
+        Powered by {{ $Generator | safeHTML }} · Theme {{ $Theme | safeHTML }}
+    </section>
+</footer>

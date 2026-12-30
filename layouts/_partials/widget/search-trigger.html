@@ -1,0 +1,10 @@
+{{- $zh := eq .Context.Site.Language.Lang "zh-cn" -}}
+<section class="widget widget-search-trigger">
+    <button type="button" class="search-trigger-box" data-open-search aria-label="{{ if $zh }}搜索全站文章{{ else }}Search articles{{ end }}">
+        <span class="search-trigger-left">
+            {{ partial "helper/icon" "search" }}
+            <span>{{ if $zh }}搜索文章、标签…{{ else }}Search posts, tags…{{ end }}</span>
+        </span>
+        <kbd>⌘K</kbd>
+    </button>
+</section>

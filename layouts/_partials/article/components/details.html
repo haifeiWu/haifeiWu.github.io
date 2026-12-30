@@ -1,0 +1,106 @@
+{{- $IsList := .IsList -}}
+{{- $Page := .Page -}}
+{{- $zh := eq $Page.Site.Language.Lang "zh-cn" -}}
+<div class="article-details">
+    {{ if not $IsList }}
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ $Page.Site.Home.RelPermalink }}">{{ if $zh }}首页{{ else }}Home{{ end }}</a>
+            {{- if eq $Page.Section "posts" -}}
+                <span class="crumb-sep" aria-hidden="true">/</span>
+                <a href="/posts/">{{ if $zh }}博客{{ else }}Blog{{ end }}</a>
+            {{- else if eq $Page.Section "projects" -}}
+                <span class="crumb-sep" aria-hidden="true">/</span>
+                <a href="{{ if $zh }}/projects/{{ else }}/en/projects/{{ end }}">{{ if $zh }}项目{{ else }}Projects{{ end }}</a>
+            {{- end -}}
+            {{- with $Page.GetTerms "categories" -}}
+                {{- range first 1 . -}}
+                    <span class="crumb-sep" aria-hidden="true">/</span>
+                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                {{- end -}}
+            {{- end -}}
+        </nav>
+    {{ end }}
+
+    {{ if $Page.Params.categories }}
+    <header class="article-category">
+        {{ range ($Page.GetTerms "categories") }}
+            <a href="{{ .RelPermalink }}" class="cat-badge">
+                {{ .LinkTitle }}
+            </a>
+        {{ end }}
+    </header>
+    {{ end }}
+
+    <div class="article-title-wrapper">
+        {{ if $IsList }}
+            <h2 class="article-title">
+                <a href="{{ $Page.RelPermalink }}">
+                    {{- $Page.Title -}}
+                </a>
+            </h2>
+        {{ else }}
+            <h1 class="article-title">
+                {{- $Page.Title -}}
+            </h1>
+        {{ end }}
+
+        {{- $excerpt := $Page.Description | default $Page.Summary -}}
+        {{- if and $IsList $excerpt -}}
+            <p class="article-subtitle">
+                {{ $excerpt | plainify | htmlUnescape }}
+            </p>
+        {{- else if and (not $IsList) $Page.Description -}}
+            <p class="article-subtitle article-subtitle--single">
+                {{ $Page.Description }}
+            </p>
+        {{- end -}}
+    </div>
+
+    {{- $showDateParam := true -}}
+    {{- if isset $Page.Params "showdate" -}}{{- $showDateParam = $Page.Params.showDate -}}{{- end -}}
+    {{- $showReadParam := $Page.Site.Params.article.readingTime -}}
+    {{- if isset $Page.Params "showreadingtime" -}}{{- $showReadParam = $Page.Params.showReadingTime -}}{{- end -}}
+    {{- $showDate := and (not $Page.Date.IsZero) $showDateParam -}}
+    {{- $showReadingTime := and $showReadParam (gt $Page.ReadingTime 0) -}}
+    {{- $showTags := and $Page.Site.Params.article.list.showTags ($Page.GetTerms "tags") $IsList -}}
+
+    {{ if or $showDate $showReadingTime $showTags (and (not $IsList) $Page.File) }}
+    <footer class="article-meta">
+        {{ if or $showDate $showReadingTime }}
+            <div class="inline-meta">
+                {{ if $showDate }}
+                    {{ partial "helper/icon" "date" }}
+                    <time class="article-time--published" datetime="{{ $Page.Date.Format `2006-01-02T15:04:05Z07:00` }}">
+                        {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
+                    </time>
+                {{ end }}
+
+                {{ if $showReadingTime }}
+                    {{ partial "helper/icon" "clock" }}
+                    <time class="article-time--reading">
+                        {{ T "article.readingTime" $Page.ReadingTime }}
+                    </time>
+                {{ end }}
+
+                {{ if and (not $IsList) $Page.File $Page.Site.Params.article.editURL }}
+                    <a class="article-edit-link"
+                       href="{{ $Page.Site.Params.article.editURL }}/{{ $Page.File.Path }}"
+                       target="_blank" rel="noopener noreferrer"
+                       title="{{ if $zh }}在 GitHub 上编辑{{ else }}Edit on GitHub{{ end }}">
+                        {{ partial "helper/icon" "edit" }}
+                        <span>{{ if $zh }}编辑{{ else }}Edit{{ end }}</span>
+                    </a>
+                {{ end }}
+            </div>
+        {{ end }}
+
+        {{ if $showTags }}
+            <div class="article-tags-inline">
+                {{ range first 3 ($Page.GetTerms "tags") }}
+                    <a href="{{ .RelPermalink }}" class="tag-chip"># {{ .LinkTitle }}</a>
+                {{ end }}
+            </div>
+        {{ end }}
+    </footer>
+    {{ end }}
+</div>

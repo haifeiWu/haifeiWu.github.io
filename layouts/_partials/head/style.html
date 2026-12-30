@@ -1,0 +1,4 @@
+{{- $base := resources.Get "css/stack-base.css" -}}
+{{- $custom := resources.Get "css/custom.css" -}}
+{{- $style := slice $base $custom | resources.Concat "css/bundle.css" | minify | resources.Fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
