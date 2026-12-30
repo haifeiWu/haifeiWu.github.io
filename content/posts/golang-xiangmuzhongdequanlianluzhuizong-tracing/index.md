@@ -76,7 +76,7 @@ Span 具有“父子关系”，这个父子关系由 SpanID 和 ParentSpanID �
     accessKeySecret = ""
 ```
 
-上面的配置信息是测环境的，配置完成后可以本地调试，同时可以在下面的 sls 看板上看到数据
+上面的配置信息是测试环境的，配置完成后可以本地调试，同时可以在下面的 sls 看板上看到数据。
 
 **provider 初始化代码块：**
 
@@ -109,7 +109,7 @@ func initTracerConfig(tracingConfig *conf.Tracing) *provider.Config {
 }
 ```
 
-1.  **main.go 中接入：**
+2.  **main.go 中接入：**
 
 ``` go
 func main() {
@@ -179,7 +179,7 @@ func NewRedisClient(conf *conf.Data) *redis.Client {
 
 gorm 官方也提供了支持 OpenTelemetry 协议的采集方案，侵入性很低，一行代码搞定。
 
-引入 gromotel 组件：
+引入 gormotel 组件：
 
 ``` go
 go get "gorm.io/plugin/opentelemetry/tracing"
@@ -199,7 +199,7 @@ go get "gorm.io/plugin/opentelemetry/tracing"
 
 ## **已接入系统展示**
 
-**push-service 服务概览** **：**
+**push-service 服务概览：**
 
 <img src="https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7989cb1f36c943ea8f06ad644c920f41~tplv-k3u1fbpfcp-jj-mark:3024:0:0:0:q75.awebp#?w=4087&amp;h=1946&amp;s=1023320&amp;e=png&amp;b=fefefe" loading="lazy" />
 

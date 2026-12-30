@@ -102,9 +102,9 @@ Hadoop 中 HDFS 与 MapReduce 各有一组主从协同的核心角色，分别�
 
 ### 发展历程与里程碑事件
 
-自 Google 在 2006 年公布 MapReduce 相关技术白皮书以来，围绕这套编程模型衍生出了庞大的大数据生态。按时间线梳理几个关键节点：
+自 Google 在 2004 年公开发表 MapReduce 论文以来，围绕这套编程模型衍生出了庞大的大数据生态。按时间线梳理几个关键节点：
 
-2006 年：Google 发布 MapReduce 白皮书，系统阐述面向大规模数据处理的分布式编程模型。
+2004 年：Google 在 OSDI'04 发表 MapReduce 论文，系统阐述面向大规模数据处理的分布式编程模型。
 
 2008 年：在普通商用硬件上实现 MapReduce 模型的开源框架 Apache Hadoop 正式毕业，成为 Apache 顶级项目。
 
@@ -217,11 +217,7 @@ MapReduce 天生为高吞吐离线批处理设计，阶段之间依赖落盘同�
 
 #### 资源管理不够灵活
 
-早期 MapReduce 1.x 对 CPU 与内存采用静态槽位划分，弹性很差。
-
-#### **解决方案和研究方向**：
-
-这一痛点在架构层面由 Apache YARN（Yet Another Resource Negotiator）接棒解决，将资源转化为细粒度容器做全局动态调度。
+早期 MapReduce 1.x 对 CPU 与内存采用静态槽位划分，弹性很差。这一痛点在架构层面由 Apache YARN（Yet Another Resource Negotiator）接棒解决，将资源转化为细粒度容器做全局动态调度。
 
 #### 编程模型复杂性
 
@@ -317,8 +313,8 @@ MapReduce 验证了在廉价商用服务器集群上横向扩展处理 PB 级数
 
 ### **参考文献**
 
-1.  Dean, J., & Ghemawat, S. (2004). MapReduce: Simplified data processing on large clusters. In Proceedings of the 6th Conference on Symposium on Opearting Systems Design & Implementation - Volume 6 (OSDI’04). USENIX Association.
+1.  Dean, J., & Ghemawat, S. (2004). MapReduce: Simplified data processing on large clusters. In Proceedings of the 6th Symposium on Operating Systems Design & Implementation (OSDI'04). USENIX Association.
 2.  Borthakur, D. (2007). The Hadoop distributed file system: Architecture and design. Hadoop Project Website, 11(2007), 21.
-3.  Vavilapalli, V.K., Murthy, A.C., Douglas, C., Agarwal, S., Konar, M., Evans, R., Graves T., Lowe J., Shah H., Seth S., Saha B., Curino C,. O'Malley O,. Radia S,. Reed B,. Baldeschwieler E,. (2013). Apache Hadoop YARN: Yet Another Resource Negotiator. In Proceedings of the 4th annual Symposium on Cloud Computing (SOCC '13). Association for Computing Machinery.
-4.  Zaharia M,, Chowdhury M,, Franklin MJ,, Shenker S,, Stoica I.. (2010) Spark: Cluster computing with working sets.. HotCloud'10 Proceedings of the 2nd USENIX conference on Hot topics in cloud computing..
-5.  Raghupathi W,, Raghupathi V.. (2018) A Survey of Big Data Analytics in Healthcare and Government.. Health Information Science and Systems,.
+3.  Vavilapalli, V. K., Murthy, A. C., Douglas, C., Agarwal, S., Konar, M., Evans, R., Graves, T., Lowe, J., Shah, H., Seth, S., Saha, B., Curino, C., O'Malley, O., Radia, S., Reed, B., & Baldeschwieler, E. (2013). Apache Hadoop YARN: Yet Another Resource Negotiator. In Proceedings of the 4th Annual Symposium on Cloud Computing (SOCC '13). Association for Computing Machinery.
+4.  Zaharia, M., Chowdhury, M., Franklin, M. J., Shenker, S., & Stoica, I. (2010). Spark: Cluster computing with working sets. In Proceedings of the 2nd USENIX Conference on Hot Topics in Cloud Computing (HotCloud'10).
+5.  Raghupathi, W., & Raghupathi, V. (2018). A Survey of Big Data Analytics in Healthcare and Government. Health Information Science and Systems.

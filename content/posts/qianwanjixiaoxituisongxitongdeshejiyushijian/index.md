@@ -18,8 +18,6 @@ summary: "推送平台支持千万级的通知/消息推送，透传消息，快
 
 推送是指服务器定向将信息实时送达手机的服务，其中涉及到 “服务器” 和 “手机”，服务器为消息的发送者，手机为消息的接收者。“定向”和“实时”则说明推送可以指定接收者，并且需要实时送达。
 
-<img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/7be54cdb44554e638aba283566f39d94~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaGFpZmVpV3U=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1786995540&amp;x-signature=LcMRqjshlfV1rN52WpXAN10PFNs%3D" loading="lazy" alt="image.png" />
-
 ### 推送消息分类
 
 - 通知消息
@@ -74,8 +72,6 @@ SMS 方式：
 
 ## 推送整体流程
 
-<img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ce3c17a8013b49caa02692f061d851fe~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaGFpZmVpV3U=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1786995540&amp;x-signature=Dz%2F6h8LHq%2BBa8bnYIhN%2FGv9xQEM%3D" loading="lazy" alt="image.png" />
-
 - 客户端 sdk 经过网关的安全验证后连接到接入层服务（push-api）。
 - 将从厂商处获得的 token 及 App 用户等信息绑定到服务端。此时会根据不同 App 的用户进行分库分表存储。
 - 业务方调用推送平台提供的统一 API 发起推送请求。
@@ -88,8 +84,6 @@ SMS 方式：
 
 ## 服务端设计
 
-<img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/77d39d710638432d8bf9a152e69ab221~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaGFpZmVpV3U=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1786995540&amp;x-signature=30vdo4ePTgVz0NniZzZsRQ1keOA%3D" loading="lazy" alt="image.png" />
-
 - 并创建 token，根据各家厂商的时效缓存应用 token。
 - 提供统一的接口给业务方使用，屏蔽各家厂商底层推送细节。
 - 由于厂商批量推送接口一次最多只能推送 1000 个用户，当出现全量推送的任务时，推送接口会按厂商将任务拆分成多个子任务。
@@ -101,11 +95,11 @@ SMS 方式：
 
 ### 业务侧
 
-<img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/c066d871085c40dd9177fc1f2e7252f7~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaGFpZmVpV3U=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1786995540&amp;x-signature=mZf8y%2FXuu8kChOOcgrRuJ72eCAc%3D" loading="lazy" alt="image.png" />
+> 📷 图注：业务侧消息生命周期流转
 
 ### 通道侧
 
-<img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/d54aaa8bd03e4d61b316fc697775987e~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAgaGFpZmVpV3U=:q75.awebp?rk3s=f64ab15b&amp;x-expires=1786995540&amp;x-signature=rsivPPOqDe0ZYTirRL5kxn88yUc%3D" loading="lazy" alt="image.png" />
+> 📷 图注：通道侧消息生命周期流转
 
 ## 规划与展望
 

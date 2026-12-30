@@ -83,7 +83,3 @@ gzip_vary on;
 ## 终章
 
 当然除了 `gzip` 可以实现压缩之外还有一种 `Google` 爸爸加持的更强悍的压缩算法，名字叫 `brotli`，有时间可以再搞一下。
-
-<figure>
-<img src="https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/mirror-assets/-temp/15415875969165118d~tplv-t2oaga2asx-jj-mark:3024:0:0:0:q75.awebp" loading="lazy" alt="关注我们" />
-</figure>
