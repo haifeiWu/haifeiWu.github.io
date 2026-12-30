@@ -1,0 +1,37 @@
+{{- $image := partial "helper/image" (dict "Resources" .Page.Resources "Image" .Destination "Context" .Page) -}}
+{{- $alt := .PlainText | strings.TrimSpace -}}
+{{- if not $alt -}}
+    {{- $alt = printf "%s 配图" (.Page.Title | plainify) -}}
+{{- end -}}
+{{- $title := .Title | markdownify -}}
+{{- $res := $image.Resource -}}
+{{- $isProcessable := and $res (reflect.IsImageResourceProcessable $res) -}}
+{{- $galleryImage := and $image.Height $image.Width -}}
+
+{{- $src := $image.Permalink -}}
+{{- $srcset := slice -}}
+{{- if $isProcessable -}}
+    {{- $webpMain := $res.Process "webp q85" -}}
+    {{- $src = $webpMain.RelPermalink -}}
+    {{- if .Page.Site.Params.ImageProcessing.Content.Enabled -}}
+        {{- range .Page.Site.Params.ImageProcessing.Content.Widths -}}
+            {{- if lt . $res.Width -}}
+                {{- $resized := $res.Resize (printf "%dx webp q85" .) -}}
+                {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink .) -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if gt (len $srcset) 0 -}}
+            {{- $srcset = $srcset | append (printf "%s %dw" $src $webpMain.Width) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+<img src="{{ $src }}"
+    {{- if gt (len $srcset) 0 }} srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px"{{ end }}
+    {{- if $image.Width }} width="{{ $image.Width }}"{{ end }}
+    {{- if $image.Height }} height="{{ $image.Height }}"{{ end }}
+    alt="{{ $alt }}"
+    {{- if $title }} title="{{ $title }}" data-title-escaped="{{ $title | htmlEscape }}"{{ end }}
+    {{- if $galleryImage }} class="gallery-image" data-flex-grow="{{ div (mul $image.Width 100) $image.Height }}" data-flex-basis="{{ printf "%dpx" (div (mul $image.Width 240) $image.Height) }}"{{ end }}
+    loading="lazy"
+    decoding="async">

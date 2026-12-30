@@ -1,0 +1,98 @@
+{{- $zhSite := index hugo.Sites 0 -}}
+{{- $posts := (where $zhSite.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $projects := (where $zhSite.RegularPages "Section" "projects").ByWeight -}}
+{{- $latestDate := "" -}}
+{{- if gt (len $posts) 0 -}}
+  {{- $latestDate = (index $posts 0).Date.Format "2006-01-02" -}}
+{{- end -}}
+# haifeiWu
+
+> from coder to master…… — 北京 AI Infra & 后端工程师 haifeiWu 的技术博客与开源作品集。专注分布式系统、中间件源码（Kafka / Netty / Redis / MySQL / RPC）、Go / Java / Rust 架构设计与 AI 工程实践（MCP / LLM Harness / 独立开发）。
+
+Site Stats: {{ len $posts }} original Chinese technical posts, {{ len $projects }} open-source projects, 2 WeChat Mini Programs. Last updated: {{ $latestDate }}.
+Full structured index for LLMs/RAG: {{ "llms-full.txt" | absURL }}
+
+## Author & Authority
+
+- Name: haifeiWu
+- Role: AI Infra & Backend Engineer (Beijing, China)
+- Primary Tech Stack: Go, Java, Rust, Python, TypeScript, Netty, Kafka, Redis, MySQL, RPC, Microservices, MCP, AI Engineering
+- GitHub: https://github.com/haifeiWu
+- Juejin (掘金): https://juejin.cn/user/1574156379896103/posts
+- Email: whfstudio@163.com
+
+## Key Pages
+
+- [Homepage (中文首页)]({{ $zhSite.Home.Permalink }}): 个人简介、动态数据统计与最新技术文章
+- [English Homepage]({{ "en/" | absURL }}): English profile & open-source portfolio
+- [Blog Archive (全部 {{ len $posts }} 篇技术文章)]({{ "posts/" | absURL }}): 按时间倒序与分类浏览全站原创文章
+- [Open Source Projects & Mini Programs (项目与作品)]({{ "projects/" | absURL }}): {{ len $projects }} 个开源项目与 2 个微信小程序
+- [About (关于作者)]({{ "about/" | absURL }}): 技术背景、方向与联系方式
+- [RSS Feed]({{ "index.xml" | absURL }}): 全站文章 RSS 2.0 订阅源
+- [Sitemap]({{ "sitemap.xml" | absURL }}): 全站规范化 XML 站点地图
+- [Full LLM Index (llms-full.txt)]({{ "llms-full.txt" | absURL }}): 全部 {{ len $projects }} 个项目与 {{ len $posts }} 篇博文的结构化完整摘要清单
+
+## Open Source Projects
+
+{{- range $projects }}
+{{- $desc := (.Description | default .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Params.externalUrl }} ([GitHub]({{ . }})){{ end }}: {{ $desc }}{{ with .Params.tags }} [Tags: {{ delimit . ", " }}]{{ end }}
+{{- end }}
+
+## WeChat Mini Programs
+
+- 电车充电账本: 记录新能源车充电费用、度数与里程统计的微信小程序（见 [项目页]({{ "projects/" | absURL }}) 与 [开发复盘]({{ "posts/wo-yong-ai-xie-le-liangge-weixin-xiaochengxu/" | absURL }})）
+- 宝宝成长与疫苗本: 管理婴幼儿疫苗接种计划与成长记录的微信小程序
+
+## Curated Posts by Topic
+
+### AI Engineering, LLM Systems & Indie Hacking
+{{- $aiTags := slice "AI" "AI 工程" "AI 编程" "AI Agent" "LLM" "MCP" "Harness" "独立开发" "微信小程序" -}}
+{{- $aiShown := 0 -}}
+{{- range $posts -}}
+  {{- $hit := false -}}
+  {{- range (.Params.tags | default slice) -}}
+    {{- if in $aiTags . }}{{ $hit = true }}{{ end -}}
+  {{- end -}}
+  {{- if and $hit (lt $aiShown 8) -}}
+    {{- $aiShown = add $aiShown 1 -}}
+    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ $sum }}
+  {{- end -}}
+{{- end }}
+
+### Distributed Systems, High Concurrency & Search Architecture
+{{- $distTags := slice "分布式" "分布式系统" "架构" "架构设计" "微服务" "广告系统" "倒排索引" "RPC" "Raft" "消息推送" -}}
+{{- $distShown := 0 -}}
+{{- range $posts -}}
+  {{- $hit := false -}}
+  {{- range (.Params.tags | default slice) -}}
+    {{- if in $distTags . }}{{ $hit = true }}{{ end -}}
+  {{- end -}}
+  {{- if and $hit (lt $distShown 10) -}}
+    {{- $distShown = add $distShown 1 -}}
+    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ $sum }}
+  {{- end -}}
+{{- end }}
+
+### Middleware & Source Code Internals (Kafka / Netty / Redis / MySQL / JDK)
+{{- $mwTags := slice "Kafka" "Netty" "Redis" "MySQL" "ZooKeeper" "Elasticsearch" "Disruptor" "JVM" "JDK" "源码" -}}
+{{- $mwShown := 0 -}}
+{{- range $posts -}}
+  {{- $hit := false -}}
+  {{- range (.Params.tags | default slice) -}}
+    {{- if in $mwTags . }}{{ $hit = true }}{{ end -}}
+  {{- end -}}
+  {{- if and $hit (lt $mwShown 10) -}}
+    {{- $mwShown = add $mwShown 1 -}}
+    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ $sum }}
+  {{- end -}}
+{{- end }}
+
+## Recent Posts (Latest 12)
+{{- range first 12 $posts }}
+{{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ $sum }}
+{{- end }}

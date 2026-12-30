@@ -1,0 +1,48 @@
+{{- $zhSite := index hugo.Sites 0 -}}
+{{- $posts := (where $zhSite.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $projects := (where $zhSite.RegularPages "Section" "projects").ByWeight -}}
+{{- $latestDate := "" -}}
+{{- if gt (len $posts) 0 -}}
+  {{- $latestDate = (index $posts 0).Date.Format "2006-01-02" -}}
+{{- end -}}
+# haifeiWu — Full Structured Knowledge Index (llms-full.txt)
+
+> Author: haifeiWu | Role: AI Infra & Backend Engineer (Beijing, China)
+> Site: {{ $zhSite.Home.Permalink }} | GitHub: https://github.com/haifeiWu | Juejin: https://juejin.cn/user/1574156379896103/posts | Email: whfstudio@163.com
+> Coverage: {{ len $projects }} open-source projects + {{ len $posts }} original Chinese technical articles (Last updated: {{ $latestDate }})
+> Concise entry point: {{ "llms.txt" | absURL }}
+
+---
+
+## Part 1: Open Source Projects ({{ len $projects }})
+{{- range $i, $p := $projects }}
+{{- $desc := ($p.Description | default $p.Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- $body := $p.Plain | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 }}
+
+### {{ add $i 1 }}. {{ $p.Title }}
+- Page URL: {{ $p.Permalink }}
+{{- with $p.Params.externalUrl }}
+- Code Repository: {{ . }}
+{{- end }}
+{{- with $p.Params.tags }}
+- Tags: {{ delimit . ", " }}
+{{- end }}
+- Summary: {{ $desc }}
+{{- if and $body (ne $body $desc) }}
+- Overview: {{ $body }}
+{{- end }}
+{{- end }}
+
+---
+
+## Part 2: All Technical Articles ({{ len $posts }}, newest first)
+{{- range $i, $p := $posts }}
+{{- $sum := ($p.Description | default $p.Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+
+### {{ add $i 1 }}. {{ $p.Title }}
+- URL: {{ $p.Permalink }}
+- Published: {{ $p.Date.Format "2006-01-02" }}{{ if and (not $p.Lastmod.IsZero) (ne ($p.Lastmod.Format "2006-01-02") ($p.Date.Format "2006-01-02")) }} | Updated: {{ $p.Lastmod.Format "2006-01-02" }}{{ end }}
+- Categories: {{ delimit ($p.Params.categories | default (slice "未分类")) ", " }} | Tags: {{ delimit ($p.Params.tags | default slice) ", " }}
+- Length: {{ $p.WordCount }} words (~{{ $p.ReadingTime }} min read)
+- Summary: {{ $sum }}
+{{- end }}

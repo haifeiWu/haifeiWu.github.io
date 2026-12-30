@@ -42,9 +42,11 @@
 
     {{- if $zh -}}
         <div class="home-section-head">
-            <h2 class="section-title">
-                {{- if eq $paginator.PageNumber 1 -}}最新文章{{- else -}}文章列表 · 第 {{ $paginator.PageNumber }} 页{{- end -}}
-            </h2>
+            {{- if eq $paginator.PageNumber 1 -}}
+                <h2 class="section-title">最新文章</h2>
+            {{- else -}}
+                <h1 class="section-title">文章列表 · 第 {{ $paginator.PageNumber }} 页</h1>
+            {{- end -}}
             <a class="section-more-link" href="/posts/">查看全部 {{ $postCount }} 篇 →</a>
         </div>
 

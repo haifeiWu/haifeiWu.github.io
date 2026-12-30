@@ -1,0 +1,53 @@
+{{- $opts := dict "minify" hugo.IsProduction "format" "esm" -}}
+{{- $galleryScript := resources.Get "ts/gallery.ts" | js.Build $opts -}}
+
+{{- $style := hugo.Data.external.PhotoSwipe.Style -}}
+{{- $core := hugo.Data.external.PhotoSwipe.Core -}}
+{{- $lightbox := hugo.Data.external.PhotoSwipe.Lightbox -}}
+
+{{- /* 按需点击懒加载 PhotoSwipe：首屏 0 海外 CDN 请求，仅用户点击文章图片时才加载灯箱 */ -}}
+<script type="module">
+(function () {
+    const articleContent = document.querySelector('.article-content');
+    if (!articleContent) return;
+    const hasGallery = articleContent.querySelector('figure, img.gallery-image');
+    if (!hasGallery) return;
+
+    let initPromise = null;
+    async function ensureLightbox() {
+        if (initPromise) return initPromise;
+        initPromise = (async () => {
+            const gallery = (await import('{{ $galleryScript.RelPermalink }}')).default;
+            gallery(articleContent);
+
+            if (!document.querySelector('link[data-pswp-css]')) {
+                const styleTag = document.createElement('link');
+                styleTag.rel = 'stylesheet';
+                styleTag.href = "{{ $style | safeJS }}";
+                styleTag.dataset.pswpCss = '1';
+                document.head.appendChild(styleTag);
+            }
+
+            const PhotoSwipeLightbox = (await import("{{ $lightbox | safeJS }}")).default;
+            const lightbox = new PhotoSwipeLightbox({
+                gallerySelector: '.article-content',
+                childSelector: 'figure a.image-link',
+                pswpModule: () => import("{{ $core | safeJS }}")
+            });
+            lightbox.init();
+            return lightbox;
+        })();
+        return initPromise;
+    }
+
+    articleContent.addEventListener('click', async function (e) {
+        const img = e.target && e.target.closest ? e.target.closest('img.gallery-image, figure img') : null;
+        if (!img) return;
+        if (img.closest('a.image-link')) return; // 已初始化由 PhotoSwipe 接管
+        e.preventDefault();
+        await ensureLightbox();
+        const link = img.closest('a.image-link');
+        if (link) link.click();
+    });
+})();
+</script>

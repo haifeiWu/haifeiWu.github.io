@@ -1,0 +1,191 @@
+{{- /* 全站精细化 JSON-LD 结构化数据图谱（@graph）：404 页面不输出 */ -}}
+{{- if ne .Kind "404" -}}
+{{- $base := site.BaseURL -}}
+{{- $personID := printf "%s#person" $base -}}
+{{- $websiteID := printf "%s#website" $base -}}
+{{- $description := partialCached "data/description" . .RelPermalink -}}
+{{- $seo := site.Params.seo | default dict -}}
+{{- $authorCfg := .Site.Params.author | default dict -}}
+{{- $authorName := $authorCfg.name | default "haifeiWu" -}}
+{{- $authorBio := $authorCfg.bio | default .Site.Params.description -}}
+{{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+
+{{- /* 轻量头像 URL（复用 240x240 WebP，不复制原图） */ -}}
+{{- $avatarURL := "" -}}
+{{- with .Site.Params.sidebar.avatar -}}
+    {{- $avRes := resources.Get . -}}
+    {{- if and $avRes (reflect.IsImageResourceProcessable $avRes) -}}
+        {{- $avWebp := $avRes.Fill "240x240 Center webp q85" -}}
+        {{- $avatarURL = $avWebp.Permalink -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* 默认社交图 URL（压缩后的 1200x630 og.jpg） */ -}}
+{{- $socialImgURL := "" -}}
+{{- with .Site.Params.defaultSocialImage -}}
+    {{- $ogRes := resources.Get . -}}
+    {{- if $ogRes -}}
+        {{- $socialImgURL = $ogRes.Permalink -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* 共用 Person 实体 */ -}}
+{{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" $authorName
+    "url" $base
+    "description" $authorBio
+    "jobTitle" ($seo.jobTitle | default "AI Infra & Backend Engineer")
+    "homeLocation" (dict "@type" "Place" "name" ($seo.location | default "Beijing, China"))
+    "sameAs" ($seo.sameAs | default (slice "https://github.com/haifeiWu" "https://juejin.cn/user/1574156379896103/posts"))
+    "knowsAbout" ($seo.knowsAbout | default slice)
+-}}
+{{- if $avatarURL -}}
+    {{- $person = merge $person (dict "image" $avatarURL) -}}
+{{- end -}}
+
+{{- /* 共用 WebSite 实体（含 SearchAction） */ -}}
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "url" .Site.Home.Permalink
+    "name" .Site.Title
+    "description" .Site.Params.description
+    "inLanguage" .Site.Language.Locale
+    "publisher" (dict "@id" $personID)
+    "potentialAction" (dict
+        "@type" "SearchAction"
+        "target" (dict
+            "@type" "EntryPoint"
+            "urlTemplate" (printf "%sposts/?q={search_term_string}" $base)
+        )
+        "query-input" "required name=search_term_string"
+    )
+-}}
+
+{{- /* 面包屑生成器（非首页） */ -}}
+{{- $breadcrumbs := slice -}}
+{{- if not .IsHome -}}
+    {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" (cond $zh "首页" "Home") "item" .Site.Home.Permalink) -}}
+    {{- $pos := 2 -}}
+    {{- if and .IsPage .Section -}}
+        {{- $secPage := .Site.GetPage "section" .Section -}}
+        {{- if $secPage -}}
+            {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" $secPage.Title "item" $secPage.Permalink) -}}
+            {{- $pos = add $pos 1 -}}
+        {{- end -}}
+    {{- else if eq .Kind "term" -}}
+        {{- $taxPage := .Parent -}}
+        {{- if $taxPage -}}
+            {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" $taxPage.Title "item" $taxPage.Permalink) -}}
+            {{- $pos = add $pos 1 -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+    {{- $breadcrumbs = dict
+        "@type" "BreadcrumbList"
+        "@id" (printf "%s#breadcrumb" .Permalink)
+        "itemListElement" $items
+    -}}
+{{- end -}}
+
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+    {{- $graph = slice $website $person -}}
+
+{{- else if and .IsPage (eq .Section "posts") -}}
+    {{- $postImg := $socialImgURL -}}
+    {{- with .Params.image -}}
+        {{- $img := partial "helper/image" (dict "Image" . "Resources" $.Resources "Context" $) -}}
+        {{- if $img }}{{ $postImg = absURL $img.Permalink }}{{ end -}}
+    {{- end -}}
+    {{- $blog := dict
+        "@type" "BlogPosting"
+        "@id" (printf "%s#article" .Permalink)
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+        "url" .Permalink
+        "headline" .Title
+        "name" .Title
+        "description" $description
+        "inLanguage" .Site.Language.Locale
+        "articleSection" (cond (gt (len (.Params.categories | default slice)) 0) (index .Params.categories 0) "技术文章")
+        "wordCount" .WordCount
+        "timeRequired" (printf "PT%dM" (cond (gt .ReadingTime 0) .ReadingTime 1))
+        "author" (dict "@id" $personID)
+        "publisher" (dict "@id" $personID)
+        "isPartOf" (dict "@id" $websiteID)
+    -}}
+    {{- if not .Date.IsZero -}}
+        {{- $blog = merge $blog (dict "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")) -}}
+    {{- end -}}
+    {{- if not .Lastmod.IsZero -}}
+        {{- $blog = merge $blog (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) -}}
+    {{- end -}}
+    {{- if $postImg -}}
+        {{- $blog = merge $blog (dict "image" $postImg) -}}
+    {{- end -}}
+    {{- with .Params.tags -}}
+        {{- $blog = merge $blog (dict "keywords" .) -}}
+    {{- end -}}
+    {{- $graph = slice $blog $person $breadcrumbs -}}
+
+{{- else if and .IsPage (eq .Section "projects") -}}
+    {{- $langWhitelist := slice "Go" "Java" "Rust" "Python" "TypeScript" "JavaScript" -}}
+    {{- $langs := slice -}}
+    {{- range (.Params.tags | default slice) -}}
+        {{- if in $langWhitelist . -}}
+            {{- $langs = $langs | append . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $code := dict
+        "@type" "SoftwareSourceCode"
+        "@id" (printf "%s#software" .Permalink)
+        "name" .Title
+        "description" $description
+        "url" .Permalink
+        "inLanguage" .Site.Language.Locale
+        "author" (dict "@id" $personID)
+        "isPartOf" (dict "@id" $websiteID)
+    -}}
+    {{- with .Params.externalUrl -}}
+        {{- $code = merge $code (dict "codeRepository" .) -}}
+    {{- end -}}
+    {{- if gt (len $langs) 0 -}}
+        {{- $code = merge $code (dict "programmingLanguage" $langs) -}}
+    {{- end -}}
+    {{- with .Params.tags -}}
+        {{- $code = merge $code (dict "keywords" .) -}}
+    {{- end -}}
+    {{- $graph = slice $code $person $breadcrumbs -}}
+
+{{- else if and .IsPage (or (eq .RelPermalink "/about/") (eq .RelPermalink "/en/about/")) -}}
+    {{- $profile := dict
+        "@type" "ProfilePage"
+        "@id" (printf "%s#profile" .Permalink)
+        "url" .Permalink
+        "name" .Title
+        "description" $description
+        "inLanguage" .Site.Language.Locale
+        "mainEntity" (dict "@id" $personID)
+        "isPartOf" (dict "@id" $websiteID)
+    -}}
+    {{- $graph = slice $profile $person $breadcrumbs -}}
+
+{{- else -}}
+    {{- $collection := dict
+        "@type" "CollectionPage"
+        "@id" (printf "%s#collection" .Permalink)
+        "url" .Permalink
+        "name" .Title
+        "description" $description
+        "inLanguage" .Site.Language.Locale
+        "isPartOf" (dict "@id" $websiteID)
+    -}}
+    {{- $graph = slice $collection $breadcrumbs -}}
+{{- end -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}

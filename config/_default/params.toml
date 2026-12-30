@@ -3,8 +3,31 @@
 mainSections = ["posts"]
 rssFullContent = false
 SortBy = "default"
-defaultSocialImage = "img/og.png"
+defaultSocialImage = "img/og.jpg"
 favicon = "img/avatar.png"
+
+[seo]
+  jobTitle = "AI Infra & Backend Engineer"
+  location = "Beijing, China"
+  sameAs = [
+    "https://github.com/haifeiWu",
+    "https://juejin.cn/user/1574156379896103/posts"
+  ]
+  knowsAbout = [
+    "Distributed Systems",
+    "Go",
+    "Java",
+    "Rust",
+    "Kafka",
+    "Netty",
+    "Redis",
+    "MySQL",
+    "RPC",
+    "Microservices",
+    "AI Engineering",
+    "LLM Systems",
+    "Model Context Protocol (MCP)"
+  ]
 
 [footer]
   since = 2016

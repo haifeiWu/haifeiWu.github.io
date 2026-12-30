@@ -1,4 +1,4 @@
-{{/* 站点级 Head 扩展点（seo-perf 可直接在此追加 JSON-LD / OG / Meta 等） */}}
+{{/* 站点级 Head 扩展：防盗链、站长验证、双语 hreflang 与 JSON-LD 结构化数据 */}}
 
 {{/* 掘金图床 Referer 防盗链绕过，保证文章内图片稳定加载 */}}
 <meta name="referrer" content="no-referrer">
@@ -14,8 +14,8 @@
   <meta name="msvalidate.01" content="{{ . }}">
 {{ end }}
 
-{{/* 多语言页面 hreflang（仅在存在翻译页时输出，x-default 始终指向中文默认版） */}}
-{{ if .IsTranslated }}
+{{/* 多语言页面 hreflang（仅翻译静态页输出；排除 404 及中文单语博文；x-default 统一指向中文默认版） */}}
+{{ if and .IsTranslated (ne .Kind "404") }}
   <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
   {{ range .Translations }}
     <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
@@ -27,3 +27,6 @@
     <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
   {{- end -}}
 {{ end }}
+
+{{/* 全站精细化 JSON-LD 结构化数据图谱 */}}
+{{ partial "head/schema.html" . }}

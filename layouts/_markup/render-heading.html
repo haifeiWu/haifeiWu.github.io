@@ -1,0 +1,8 @@
+{{- /* 正文内一级标题自动降级为 h2，保证全站每页严格唯一 h1（零改动 content/posts/） */ -}}
+{{- $level := cond (eq .Level 1) 2 .Level -}}
+<h{{ $level }} id="{{ .Anchor }}">
+    {{- if site.Params.Article.HeadingAnchor -}}
+        <a href="#{{ .Anchor }}" class="header-anchor" aria-label="Anchor"></a>
+    {{- end -}}
+    {{ .Text | safeHTML }}
+</h{{ $level }}>

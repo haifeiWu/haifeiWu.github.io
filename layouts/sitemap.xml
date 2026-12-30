@@ -1,0 +1,54 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{{- range .Pages -}}
+  {{- $skip := false -}}
+  {{- if eq .Kind "404" -}}{{- $skip = true -}}{{- end -}}
+  {{- if eq .Params.sitemapDisable true -}}{{- $skip = true -}}{{- end -}}
+  {{- /* 英文站仅保留高价值双语页（首页、关于、项目及项目子页），过滤空标签/空分类页 */ -}}
+  {{- if eq .Site.Language.Lang "en" -}}
+    {{- if and (not .IsHome) (ne .Section "projects") (ne .RelPermalink "/en/about/") -}}
+      {{- $skip = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* 过滤空分类/空标签/空系列页（无文章的 taxonomy/term） */ -}}
+  {{- if and (or (eq .Kind "taxonomy") (eq .Kind "term")) (eq (len .Pages) 0) -}}
+    {{- $skip = true -}}
+  {{- end -}}
+  {{- if and (not $skip) .Permalink -}}
+    {{- $priority := 0.5 -}}
+    {{- $changefreq := "monthly" -}}
+    {{- if .IsHome -}}
+      {{- $priority = 1.0 -}}
+      {{- $changefreq = "weekly" -}}
+    {{- else if and .IsPage (or (eq .Section "posts") (eq .Section "projects") (eq .RelPermalink "/about/") (eq .RelPermalink "/en/about/")) -}}
+      {{- $priority = 0.8 -}}
+      {{- $changefreq = "monthly" -}}
+    {{- else if eq .Kind "section" -}}
+      {{- $priority = 0.7 -}}
+      {{- $changefreq = "weekly" -}}
+    {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+      {{- $priority = 0.4 -}}
+      {{- $changefreq = "monthly" -}}
+    {{- end -}}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML ( .Lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>
+    {{- end }}
+    <changefreq>{{ $changefreq }}</changefreq>
+    <priority>{{ printf "%.1f" $priority }}</priority>
+    {{- if .IsTranslated -}}
+      {{- range .Translations }}
+    <xhtml:link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}"/>
+      {{- end }}
+    <xhtml:link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}"/>
+      {{- $zhPage := where .AllTranslations "Language.Lang" "zh-cn" -}}
+      {{- if $zhPage }}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ (index $zhPage 0).Permalink }}"/>
+      {{- end -}}
+    {{- end }}
+  </url>
+  {{- end -}}
+{{- end -}}
+</urlset>

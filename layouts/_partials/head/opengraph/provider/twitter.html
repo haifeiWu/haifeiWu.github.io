@@ -1,0 +1,33 @@
+{{- with .Site.Params.opengraph.twitter.site -}}
+<meta name="twitter:site" content="@{{ . }}">
+<meta name="twitter:creator" content="@{{ . }}">
+{{- end -}}
+
+{{- $title := partialCached "data/title" . .RelPermalink -}}
+{{- $description := partialCached "data/description" . .RelPermalink -}}
+
+<meta name="twitter:card" content="{{ .Site.Params.opengraph.twitter.card | default "summary_large_image" }}">
+<meta name="twitter:title" {{ printf "content=%q" $title | safeHTMLAttr }}>
+<meta name="twitter:description" {{ printf "content=%q" $description | safeHTMLAttr }}>
+
+{{- $twImg := "" -}}
+{{- with .Params.image -}}
+    {{- $img := partial "helper/image" (dict "Image" . "Resources" $.Resources "Context" $) -}}
+    {{- if $img -}}
+        {{- $twImg = absURL $img.Permalink -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $twImg -}}
+    {{- with .Site.Params.defaultSocialImage -}}
+        {{- $res := resources.Get . -}}
+        {{- if $res -}}
+            {{- $twImg = $res.Permalink -}}
+        {{- else -}}
+            {{- $twImg = absURL . -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if $twImg -}}
+<meta name="twitter:image" content="{{ $twImg }}">
+<meta name="twitter:image:alt" {{ printf "content=%q" $title | safeHTMLAttr }}>
+{{- end -}}

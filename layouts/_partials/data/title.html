@@ -1,0 +1,27 @@
+{{- $zh := eq .Site.Language.Lang "zh-cn" -}}
+{{- $pageTitle := .Title -}}
+{{- $siteTitle := .Site.Title -}}
+{{- $paginator := partial "helper/paginator.html" . -}}
+
+{{- if .IsHome -}}
+    {{- $tagline := cond $zh "后端架构、分布式系统与 AI 工程" "Backend Architecture, Distributed Systems & AI Engineering" -}}
+    {{- if and $paginator $paginator.HasPrev -}}
+        {{- if $zh -}}
+            {{- printf "第 %d 页 | %s" $paginator.PageNumber $siteTitle -}}
+        {{- else -}}
+            {{- printf "Page %d | %s" $paginator.PageNumber $siteTitle -}}
+        {{- end -}}
+    {{- else -}}
+        {{- printf "%s — %s" $siteTitle $tagline -}}
+    {{- end -}}
+{{- else -}}
+    {{- $parts := slice -}}
+    {{- if and $paginator $paginator.HasPrev -}}
+        {{- $parts = $parts | append (cond $zh (printf "第 %d 页" $paginator.PageNumber) (printf "Page %d" $paginator.PageNumber)) -}}
+    {{- end -}}
+    {{- $parts = $parts | append (default $siteTitle $pageTitle) -}}
+    {{- if ne $pageTitle $siteTitle -}}
+        {{- $parts = $parts | append $siteTitle -}}
+    {{- end -}}
+    {{- delimit $parts " | " -}}
+{{- end -}}

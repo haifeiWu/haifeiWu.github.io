@@ -1,0 +1,92 @@
+{{- if .Store.Get "hasMermaid" -}}
+{{- $cfg := site.Params.article.mermaid | default dict -}}
+
+<div class="mermaid-modal" id="mermaid-modal">
+    <div class="mermaid-modal-header">
+        <div class="mermaid-modal-controls">
+            <button data-zoom="-1">− Zoom Out</button>
+            <button data-zoom="0">Reset (100%)</button>
+            <button data-zoom="1">+ Zoom In</button>
+            <button data-zoom="fit">Fit to Screen</button>
+        </div>
+        <button class="mermaid-modal-close" id="mermaid-modal-close">✕ Close (Esc)</button>
+    </div>
+    <div class="mermaid-modal-body" id="mermaid-modal-body">
+        <div class="mermaid-modal-content" id="mermaid-modal-content"></div>
+    </div>
+</div>
+
+{{- $opts := dict "minify" hugo.IsProduction "format" "esm" -}}
+{{- $script := resources.Get "ts/mermaid.ts" | js.Build $opts -}}
+{{- $jsConfig := dict
+    "transparentBackground" ($cfg.transparentBackground | default false)
+    "lightTheme"            ($cfg.lightTheme | default "default")
+    "darkTheme"             ($cfg.darkTheme | default "dark")
+    "lightThemeVariables"   ($cfg.lightThemeVariables | default dict)
+    "darkThemeVariables"    ($cfg.darkThemeVariables | default dict)
+    "securityLevel"         ($cfg.securityLevel | default "strict")
+    "look"                  ($cfg.look | default "classic")
+    "htmlLabels"            (not (eq ($cfg.htmlLabels | default true) false))
+-}}
+{{- with $cfg.maxTextSize }}{{ $jsConfig = merge $jsConfig (dict "maxTextSize" .) }}{{ end -}}
+{{- with $cfg.maxEdges }}{{ $jsConfig = merge $jsConfig (dict "maxEdges" .) }}{{ end -}}
+{{- with $cfg.fontSize }}{{ $jsConfig = merge $jsConfig (dict "fontSize" .) }}{{ end -}}
+{{- with $cfg.fontFamily }}{{ $jsConfig = merge $jsConfig (dict "fontFamily" .) }}{{ end -}}
+{{- with $cfg.curve }}{{ $jsConfig = merge $jsConfig (dict "curve" .) }}{{ end -}}
+{{- with $cfg.logLevel }}{{ $jsConfig = merge $jsConfig (dict "logLevel" .) }}{{ end -}}
+
+{{- /* 按需视口懒加载 Mermaid：绝不阻塞首屏 DCL/FCP/LCP，滚至图表附近才异步拉取并渲染（带主备 CDN 回退） */ -}}
+<script type="module">
+(function () {
+    const nodes = document.querySelectorAll('.mermaid');
+    if (!nodes.length) return;
+
+    const MERMAID_URLS = [
+        'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js',
+        'https://unpkg.com/mermaid@11/dist/mermaid.min.js'
+    ];
+    let loaded = false;
+
+    function loadScript(urls, idx) {
+        return new Promise((resolve, reject) => {
+            if (window.mermaid) return resolve();
+            if (idx >= urls.length) return reject(new Error('Mermaid CDN failed'));
+            const s = document.createElement('script');
+            s.src = urls[idx];
+            s.async = true;
+            s.onload = () => resolve();
+            s.onerror = () => {
+                s.remove();
+                loadScript(urls, idx + 1).then(resolve, reject);
+            };
+            document.head.appendChild(s);
+        });
+    }
+
+    async function boot() {
+        if (loaded) return;
+        loaded = true;
+        try {
+            await loadScript(MERMAID_URLS, 0);
+            const { initMermaidPage } = await import('{{ $script.RelPermalink }}');
+            await initMermaidPage({{ $jsConfig | jsonify | safeJS }});
+        } catch (err) {
+            nodes.forEach((el) => { el.style.visibility = ''; });
+            console.warn('[mermaid] lazy init failed:', err);
+        }
+    }
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                io.disconnect();
+                boot();
+            }
+        }, { rootMargin: '240px 0px' });
+        nodes.forEach((el) => io.observe(el));
+    } else {
+        window.addEventListener('load', () => setTimeout(boot, 100), { once: true });
+    }
+})();
+</script>
+{{- end -}}

@@ -1,0 +1,55 @@
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+
+{{- $description := partialCached "data/description" . .RelPermalink -}}
+<meta name='description' {{ printf "content=%q" $description | safeHTMLAttr }}>
+{{- if eq .Kind "404" -}}
+<meta name="robots" content="noindex, nofollow">
+{{- end -}}
+{{- with .Params.tags -}}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end -}}
+{{- with .Site.Params.author.name -}}
+<meta name="author" content="{{ . }}">
+{{- end -}}
+
+{{- $title := partial "data/title" . -}}
+<title>{{ $title }}</title>
+
+{{- if ne .Kind "404" -}}
+{{- with .Params.canonicalUrl -}}
+<link rel="canonical" href="{{ . }}">
+{{- else -}}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end -}}
+{{- end -}}
+
+{{- partial "head/custom-font.html" . -}}
+{{- partial "head/style.html" . -}}
+{{- partial "head/script.html" . -}}
+{{- partial "head/opengraph/include.html" . -}}
+
+{{- range .AlternativeOutputFormats -}}
+    <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ $.Site.Title }} ({{ .Name }})">
+{{- end -}}
+
+{{- /* 轻量多尺寸 Favicon（Hugo Pipes 缩放生成，避免复制 342KB 原图 avatar.png） */ -}}
+{{- with .Site.Params.favicon -}}
+    {{- $favRes := resources.Get . -}}
+    {{- if and $favRes (reflect.IsImageResourceProcessable $favRes) -}}
+        {{- $fav64 := $favRes.Fill "64x64 Center png" -}}
+        {{- $fav180 := $favRes.Fill "180x180 Center png" -}}
+        <link rel="icon" type="image/png" sizes="64x64" href="{{ $fav64.RelPermalink }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ $fav180.RelPermalink }}">
+    {{- else -}}
+        <link rel="shortcut icon" href="{{ . | relURL }}">
+    {{- end -}}
+{{- end -}}
+
+{{- if .Site.Params.cookies.enabled -}}
+    {{- partial "cookies/analytics.html" . -}}
+{{- else -}}
+    {{- template "_internal/google_analytics.html" . -}}
+{{- end -}}
+
+{{- partial "head/custom.html" . -}}

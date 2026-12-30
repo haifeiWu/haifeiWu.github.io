@@ -1,0 +1,30 @@
+<section class="article-content">
+    {{- /* 1. 响应式表格包裹（Stack 原生逻辑） */ -}}
+    {{- $wrappedTable := printf "<div class=\"table-wrapper\">${1}</div>" -}}
+    {{- $html := .Content | replaceRE "(<table>(?:.|\n)+?</table>)" $wrappedTable -}}
+
+    {{- /* 2. 对正文内原始 HTML <img> 补齐缺失 alt、loading="lazy" 与 decoding="async"（零修改 content/posts/） */ -}}
+    {{- $fallbackAlt := printf "%s 配图" (.Title | plainify | htmlEscape) -}}
+    {{- $imgs := findRE `<img\b[^>]*>` $html -}}
+    {{- range $imgs -}}
+        {{- $orig := . -}}
+        {{- $new := . -}}
+        {{- /* 空 alt="" 或缺少 alt 属性 */ -}}
+        {{- if findRE `\balt=["']\s*["']` $new -}}
+            {{- $new = replaceRE `\balt=["']\s*["']` (printf `alt="%s"` $fallbackAlt) $new -}}
+        {{- else if not (findRE `\balt=` $new) -}}
+            {{- $new = replaceRE `^<img\b` (printf `<img alt="%s"` $fallbackAlt) $new -}}
+        {{- end -}}
+        {{- if not (findRE `\bloading=` $new) -}}
+            {{- $new = replaceRE `^<img\b` `<img loading="lazy"` $new -}}
+        {{- end -}}
+        {{- if not (findRE `\bdecoding=` $new) -}}
+            {{- $new = replaceRE `^<img\b` `<img decoding="async"` $new -}}
+        {{- end -}}
+        {{- if ne $orig $new -}}
+            {{- $html = replace $html $orig $new -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{ $html | safeHTML }}
+</section>

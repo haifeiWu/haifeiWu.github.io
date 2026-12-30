@@ -33,8 +33,23 @@ copyright = "haifeiWu"
   filename = "sitemap.xml"
   priority = 0.5
 
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = false
+    rel = "alternate"
+
+  [outputFormats.LLMSFULL]
+    mediaType = "text/plain"
+    baseName = "llms-full"
+    isPlainText = true
+    notAlternative = false
+    rel = "alternate"
+
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFULL"]
 
 [related]
   includeNewer = true
