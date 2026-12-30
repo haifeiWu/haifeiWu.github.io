@@ -15,18 +15,23 @@ favicon = "img/avatar.png"
   ]
   knowsAbout = [
     "Distributed Systems",
+    "Backend Architecture",
     "Go",
     "Java",
     "Rust",
+    "Python",
     "Kafka",
     "Netty",
     "Redis",
     "MySQL",
-    "RPC",
-    "Microservices",
-    "AI Engineering",
-    "LLM Systems",
-    "Model Context Protocol (MCP)"
+    "RocksDB",
+    "RPC & Microservices",
+    "AI Infrastructure",
+    "LLM Inference Optimization",
+    "Unified Model Routing Gateway",
+    "Multi-Agent & Swarm Orchestration",
+    "Model Context Protocol (MCP)",
+    "Long-Context LLM Benchmarking"
   ]
 
 [footer]
@@ -40,7 +45,7 @@ favicon = "img/avatar.png"
 [sidebar]
   compact = false
   avatar = "img/avatar.png"
-  subtitle = "from coder to master……"
+  subtitle = "AI Infra & 后端 · 分布式系统 / 多 Agent 协作 / 推理调优"
 
 [article]
   headingAnchor = true

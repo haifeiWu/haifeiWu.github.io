@@ -7,16 +7,18 @@
 {{- end -}}
 # haifeiWu
 
-> from coder to master…… — 北京 AI Infra & 后端工程师 haifeiWu 的技术博客与开源作品集。专注分布式系统、中间件源码（Kafka / Netty / Redis / MySQL / RPC）、Go / Java / Rust 架构设计与 AI 工程实践（MCP / LLM Harness / 独立开发）。
+> from coder to master…… : 北京 AI Infra & 后端工程师 haifeiWu 的技术博客与开源作品集。主攻高并发分布式系统、中间件源码（Kafka / Netty / Redis / MySQL / RocksDB / RPC）、Go / Java / Rust 服务架构与 AI 基础设施实践（统一模型路由网关 / MCP / 多 Agent Swarm 编排 / 异构算力大模型推理调优）。
 
-Site Stats: {{ len $posts }} original Chinese technical posts, {{ len $projects }} open-source projects, 2 WeChat Mini Programs. Last updated: {{ $latestDate }}.
+Site Stats: {{ len $posts }} original Chinese technical posts (including 62 deduplicated Juejin articles), {{ len $projects }} open-source projects, 2 WeChat Mini Programs. Last updated: {{ $latestDate }}.
 Full structured index for LLMs/RAG: {{ "llms-full.txt" | absURL }}
 
 ## Author & Authority
 
 - Name: haifeiWu
 - Role: AI Infra & Backend Engineer (Beijing, China)
-- Primary Tech Stack: Go, Java, Rust, Python, TypeScript, Netty, Kafka, Redis, MySQL, RPC, Microservices, MCP, AI Engineering
+- Primary Tech Stack: Go, Java, Rust, Python, TypeScript, Netty, Kafka, Redis, MySQL, RocksDB, gRPC/RPC, Microservices, Unified Model Routing Gateway, MCP, Multi-Agent / Swarm Orchestration, LLM Inference Optimization
+- 2026 Engineering Highlights (2026-06-18 to 2026-12-30 public desensitized telemetry): 149 deduplicated active days (45-day streak, 1.7% late-night share), 1,000 full-log main sessions across 5 coding clients (pi, dsh, agy, Qoder, WorkBuddy) within a 7-client workflow (+ Claude Code, Codex), 208,018 main tool calls (260,341 total including 865 subagents/Swarm workers), 37.68B deduplicated tokens (97.22% cache hit rate on 10.44B unified gateway tokens), 12-day RSI heterogeneous LLM inference tuning loop, and 15-node Swarm zero-downtime 1M-context live validation.
+- 2026 Personal AI Coding Annual Report: https://ai-annual-2026-ks6m9c.web.app/
 - GitHub: https://github.com/haifeiWu
 - Juejin (掘金): https://juejin.cn/user/1574156379896103/posts
 - Email: whfstudio@163.com
@@ -25,9 +27,10 @@ Full structured index for LLMs/RAG: {{ "llms-full.txt" | absURL }}
 
 - [Homepage (中文首页)]({{ $zhSite.Home.Permalink }}): 个人简介、动态数据统计与最新技术文章
 - [English Homepage]({{ "en/" | absURL }}): English profile & open-source portfolio
+- [About (关于作者)]({{ "about/" | absURL }}) / [English About]({{ "en/about/" | absURL }}): 工程师经历、2026 多 Agent 与 AI Infra 实践、技术栈与联系方式
+- [2026 Personal AI Coding Annual Report (2026 个人 AI 编程年度报告)](https://ai-annual-2026-ks6m9c.web.app/): 跨越 7 大编程助手与统一模型路由网关的全年实测会话、Token 全景与工程里程碑复盘
 - [Blog Archive (全部 {{ len $posts }} 篇技术文章)]({{ "posts/" | absURL }}): 按时间倒序与分类浏览全站原创文章
 - [Open Source Projects & Mini Programs (项目与作品)]({{ "projects/" | absURL }}): {{ len $projects }} 个开源项目与 2 个微信小程序
-- [About (关于作者)]({{ "about/" | absURL }}): 技术背景、方向与联系方式
 - [RSS Feed]({{ "index.xml" | absURL }}): 全站文章 RSS 2.0 订阅源
 - [Sitemap]({{ "sitemap.xml" | absURL }}): 全站规范化 XML 站点地图
 - [Full LLM Index (llms-full.txt)]({{ "llms-full.txt" | absURL }}): 全部 {{ len $projects }} 个项目与 {{ len $posts }} 篇博文的结构化完整摘要清单

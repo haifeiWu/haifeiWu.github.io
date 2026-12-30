@@ -1,21 +1,21 @@
 ---
 title: "haifeiWu"
-description: "Backend developer. Distributed systems, middleware & AI engineering."
+description: "Backend & AI Infra engineer in Beijing building distributed systems, middleware, multi-agent workflows, and LLM inference infrastructure."
 ---
 
-Backend engineer in Beijing, working mostly on **distributed systems, middleware, and AI engineering**. Lately spending my spare time on **Go & Rust**.
+Based in Beijing, writing mostly **Go** (with years of Java and side work in **Rust**). My background is in **high-concurrency backend systems and distributed middleware**; in 2026 my focus expanded into **unified model routing gateways, multi-agent / Swarm workflows, and heterogeneous LLM inference tuning**.
 
-Technical notes live in the [Blog](/posts/), open-source repos and side tools are under [Projects](/projects/), and my background is on [About](/about/).
+Technical notes live in the [Blog](/posts/), open-source repos and side tools are under [Projects](/en/projects/), and my full background plus the [2026 AI Coding Annual Report ↗](https://ai-annual-2026-ks6m9c.web.app/) are on [About](/en/about/).
 
 <div class="home-cards">
-<a class="home-card" href="/projects/">
+<a class="home-card" href="/en/projects/">
 <h3>Projects &amp; Works</h3>
-<p>Seven open-source repos on GitHub, plus two login-free WeChat Mini Programs.</p>
+<p>Seven open-source repos (AI gateway, MCP server, config center, RPC) plus two login-free WeChat Mini Programs.</p>
 <span class="home-card-more">Take a look →</span>
 </a>
 <a class="home-card" href="/posts/">
 <h3>Blog</h3>
-<p>90 original posts covering distributed systems, middleware, and AI engineering.</p>
+<p>Original Chinese notes on distributed systems, Kafka / Netty / Redis internals, retrieval engines, and AI engineering.</p>
 <span class="home-card-more">Start reading →</span>
 </a>
 </div>

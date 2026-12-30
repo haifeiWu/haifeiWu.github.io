@@ -6,14 +6,14 @@ title = "haifeiWu"
 [params]
   displayName = "English"
   isoCode = "en"
-  description = "Backend developer. Distributed systems, middleware & AI engineering."
+  description = "Technical blog and open-source portfolio of haifeiWu, a Backend & AI Infra engineer in Beijing working on distributed systems, multi-agent workflows, and LLM inference tuning."
 
   [params.sidebar]
-    subtitle = "from coder to master……"
+    subtitle = "AI Infra & Backend · Distributed Systems, Multi-Agent & LLM Inference"
 
   [params.author]
     name = "haifeiWu"
     email = "whfstudio@163.com"
     image = "img/avatar.png"
     headline = "from coder to master……"
-    bio = "Backend developer in Beijing, passionate about distributed systems, middleware and AI engineering. Currently diving deep into Go & Rust."
+    bio = "Backend and AI infrastructure engineer in Beijing writing Go, Java, and Rust. Building distributed systems, unified model routing gateways, multi-agent workflows, and LLM inference infrastructure."

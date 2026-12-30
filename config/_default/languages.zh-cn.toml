@@ -6,14 +6,14 @@ title = "haifeiWu"
 [params]
   displayName = "简体中文"
   isoCode = "zh-cn"
-  description = "后端开发者，专注分布式系统、中间件与 AI 工程。"
+  description = "北京后端与 AI Infra 工程师 haifeiWu 的技术博客与开源作品集：高并发分布式系统、中间件源码、多 Agent 工程协作与大模型推理调优。"
 
   [params.sidebar]
-    subtitle = "from coder to master……"
+    subtitle = "AI Infra & 后端 · 分布式系统 / 多 Agent 协作 / 推理调优"
 
   [params.author]
     name = "haifeiWu"
     email = "whfstudio@163.com"
     image = "img/avatar.png"
     headline = "from coder to master……"
-    bio = "北京后端开发者，热爱分布式系统、中间件与 AI 工程，正在深入学习 Go 与 Rust。"
+    bio = "常驻北京的后端与 AI Infra 工程师，主力写 Go / Java / Rust，日常做高并发分布式系统、统一模型路由网关、多 Agent 协作工作流与异构算力推理调优。"
