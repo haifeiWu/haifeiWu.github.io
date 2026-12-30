@@ -1,5 +1,4 @@
 ---
-title: "Authors Taxonomy Listing Example"
+title: "Authors"
+description: "Site authors"
 ---
-
-A quick example of how to start using author taxonomies in your articles.
